@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keegan’s Electrical Code of Conduct Bible</title>
+  <meta name="description" content="Field-ready reference for wiring, power, testing, and survival." />
+  <style>
+    :root{
+      --bg:#0b0d10; --panel:#12161b; --muted:#6b7280; --text:#e5e7eb; --accent:#22d3ee; --accent2:#34d399; --warn:#ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --radius:16px;
+    }
+    html,body{height:100%}
+    body{margin:0; font-family:var(--sans); background:linear-gradient(180deg,#0b0d10,#0a0c0f); color:var(--text);}
+    a{color:var(--accent)} a:hover{color:var(--accent2)}
+    .app{display:grid; grid-template-columns: 280px 1fr; min-height:100vh}
+    aside{position:sticky; top:0; align-self:start; height:100vh; overflow:auto; background:linear-gradient(180deg,#0f1318,#0c1014); border-right:1px solid #1f2937}
+    main{padding:28px 28px 100px;}
+    header{padding:20px 16px 12px; border-bottom:1px solid #1f2937}
+    h1{margin:0; font-size:22px; line-height:1.2}
+    .tagline{margin:6px 0 0; font-size:12px; color:var(--muted)}
+    .search{position:sticky; top:0; padding:12px 16px; backdrop-filter:saturate(1.2) blur(6px); background:#0c1014cc; border-bottom:1px solid #1f2937}
+    .search input{width:100%; padding:10px 12px; border-radius:10px; border:1px solid #263241; background:#0b0f14; color:var(--text)}
+    nav{padding:12px 8px 24px}
+    .nav-item{display:block; padding:8px 12px; border-radius:10px; color:#cbd5e1; text-decoration:none; font-size:14px}
+    .nav-item:hover{background:#11161d}
+    .key{display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 6px; margin-right:8px; border-radius:6px; background:#0e141b; border:1px solid #243140; font-family:var(--mono); font-size:12px; color:#9ca3af}
+
+    .section{background:radial-gradient(1200px 400px at 10% -10%, #0f1319 10%, transparent 70%), #0b0d10; border:1px solid #1f2937; border-radius:var(--radius); padding:20px; margin:0 0 18px}
+    .section h2{margin:0 0 8px; font-size:18px}
+    .id{font-family:var(--mono); font-size:12px; color:#94a3b8}
+    .tools{display:flex; gap:8px; margin:6px 0 0}
+    .btn{border:1px solid #243140; background:#0c1116; color:#cbd5e1; border-radius:10px; padding:6px 10px; font-size:12px; cursor:pointer}
+    .btn:hover{border-color:#2f3f52}
+
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .col-12{grid-column:span 12}
+    .col-6{grid-column:span 6}
+    .col-4{grid-column:span 4}
+    .col-3{grid-column:span 3}
+    @media (max-width: 1040px){.app{grid-template-columns:1fr} aside{position:relative;height:auto} .grid{grid-template-columns:repeat(6,1fr)} .col-6{grid-column:span 6} .col-4{grid-column:span 6} .col-3{grid-column:span 6}}
+
+    details{border:1px solid #1f2937; border-radius:12px; padding:10px 12px; background:#0b0f14}
+    summary{cursor:pointer; font-weight:600}
+    code, pre{font-family:var(--mono)}
+    pre{background:#0b0f14; border:1px solid #1f2937; border-radius:12px; padding:12px; overflow:auto}
+
+    .pill{display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid #253140; background:#0b0f14; color:#a1a1aa}
+    .warn{color:#fecaca}
+
+    .poster{border:1px dashed #334155; border-radius:16px; padding:12px; background:#0b0f14}
+
+    .img-wrap{border:1px solid #253140; border-radius:12px; background:#0b0f14; padding:8px; text-align:center; color:#9ca3af; font-size:12px}
+
+    /* Print */
+    @media print{
+      aside{display:none}
+      main{padding:0}
+      .section{page-break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <header>
+        <h1>Keegan’s Electrical Code of Conduct Bible</h1>
+        <p class="tagline">Wiring • Power • Testing • Survival</p>
+      </header>
+      <div class="search"><input id="q" placeholder="Search sections (e.g., MOSFET, AWG, fuse)" aria-label="Search" /></div>
+      <nav id="nav">
+        <!-- Nav items auto-generated -->
+      </nav>
+    </aside>
+    <main>
+      <div class="grid">
+        <section class="section col-12" id="quick-nav" data-title="Quick navigation">
+          <h2>Quick navigation</h2>
+          <p>Jump to the section you need.</p>
+          <div class="grid">
+            <div class="col-3"><a class="nav-item" href="#A"><span class="key">A</span>Core truths & units</a></div>
+            <div class="col-3"><a class="nav-item" href="#B"><span class="key">B</span>Series vs parallel</a></div>
+            <div class="col-3"><a class="nav-item" href="#C"><span class="key">C</span>Batteries</a></div>
+            <div class="col-3"><a class="nav-item" href="#D"><span class="key">D</span>Solar panels</a></div>
+            <div class="col-3"><a class="nav-item" href="#E"><span class="key">E</span>Speakers</a></div>
+            <div class="col-3"><a class="nav-item" href="#F"><span class="key">F</span>LEDs & resistors</a></div>
+            <div class="col-3"><a class="nav-item" href="#G"><span class="key">G</span>Capacitors</a></div>
+            <div class="col-3"><a class="nav-item" href="#H"><span class="key">H</span>Wire, fuses, grounds</a></div>
+            <div class="col-3"><a class="nav-item" href="#I"><span class="key">I</span>Diodes & relays</a></div>
+            <div class="col-3"><a class="nav-item" href="#J"><span class="key">J</span>Transistors & MOSFETs</a></div>
+            <div class="col-3"><a class="nav-item" href="#K"><span class="key">K</span>On- vs off-board</a></div>
+            <div class="col-3"><a class="nav-item" href="#L"><span class="key">L</span>Multimeter playbook</a></div>
+            <div class="col-3"><a class="nav-item" href="#M"><span class="key">M</span>Diagnostics & flows</a></div>
+            <div class="col-3"><a class="nav-item" href="#N"><span class="key">N</span>Common failures</a></div>
+            <div class="col-3"><a class="nav-item" href="#O"><span class="key">O</span>Assembly practices</a></div>
+            <div class="col-3"><a class="nav-item" href="#P"><span class="key">P</span>Safety “Do Not”</a></div>
+            <div class="col-3"><a class="nav-item" href="#Q"><span class="key">Q</span>Formulas cheat sheet</a></div>
+            <div class="col-3"><a class="nav-item" href="#R"><span class="key">R</span>Wall poster layout</a></div>
+            <div class="col-3"><a class="nav-item" href="#S"><span class="key">S</span>Final power-up checklist</a></div>
+          </div>
+        </section>
+
+        <!-- A -->
+        <section class="section col-12" id="A" data-title="A — Core truths & units">
+          <div class="tools"><span class="pill">Fundamentals</span></div>
+          <h2>A — Core truths (short & non-negotiable)</h2>
+          <ul>
+            <li><strong>V</strong> (volts) = pressure. <strong>A</strong> (amps) = flow. <strong>Ω</strong> (ohms) = restriction. <strong>W</strong> (watts) = V × A (power = heat).</li>
+            <li>Fuse protects wire, not the gadget. Size the fuse to the wire.</li>
+            <li>Always fuse at the source, as close to the positive battery/panel as practical.</li>
+            <li>Disconnects and breakers are convenient switches. Fuses are last-resort safety.</li>
+            <li>If a wire gets warm, it’s too small. Fix it now.</li>
+            <li>Test with power off for continuity and resistance. Use meter-only gate charging for MOSFET checks. Never apply a battery to an unknown circuit during testing.</li>
+          </ul>
+        </section>
+
+        <!-- B -->
+        <section class="section col-12" id="B" data-title="B — Series vs Parallel">
+          <h2>B — Series vs Parallel (practical)</h2>
+          <h3>Batteries</h3>
+          <p>Series: voltages add, capacity (Ah) same. <br/>Example: 2 × 12V 100Ah in <strong>SERIES</strong> → 24V, 100Ah.</p>
+          <p>Parallel: capacities add, voltage same. <br/>Example: 2 × 12V 100Ah in <strong>PARALLEL</strong> → 12V, 200Ah.</p>
+          <p><em>Rule:</em> Only parallel batteries of same type, age, state-of-charge, and internal resistance. If uncertain — don’t.</p>
+          <h3>Solar panels</h3>
+          <p>Series: voltage adds → good for MPPT and long runs. Shade on one panel kills string output.</p>
+          <p>Parallel: current adds → fuse/breaker per string; better in partial shade.</p>
+          <h3>Speakers</h3>
+          <p>Series: impedances add (R<sub>t</sub> = R1 + R2).</p>
+          <p>Parallel: 1/R<sub>t</sub> = 1/R1 + 1/R2 → overall impedance drops. Check amp min load.</p>
+          <h3>LEDs</h3>
+          <p>Use series + resistor per branch. Never connect LEDs directly to a battery.</p>
+          <h3>Capacitors</h3>
+          <p>Parallel: C adds. Voltage rating unchanged. Series: total C decreases; voltage rating increases but needs balancing resistors.</p>
+        </section>
+
+        <!-- C -->
+        <section class="section col-12" id="C" data-title="C — Batteries: wiring, fusing, tests">
+          <h2>C — Batteries (wiring, fuses & tests)</h2>
+          <h3>Wiring & fusing</h3>
+          <ul>
+            <li>Positive → main fuse/breaker at battery within 2–6 inches → distribution block.</li>
+            <li>Negative → bus bar; keep chassis ground separate and solid.</li>
+            <li>Main fuse sized to the largest wire on the battery circuit.</li>
+            <li>Use insulated lugs, star washers, anti-corrosion paste.</li>
+          </ul>
+          <h3>Testing</h3>
+          <ol>
+            <li>Open-circuit: 12.6–12.8V full; 12.2V ≈ 50%; &lt;12.0V low.</li>
+            <li>Load test: apply known load and watch sag and recovery.</li>
+            <li>Conductance/CCA: check internal resistance/health.</li>
+            <li>Parasitic drain: &gt;100 mA deserves investigation.</li>
+          </ol>
+        </section>
+
+        <!-- D -->
+        <section class="section col-12" id="D" data-title="D — Solar panels & controllers">
+          <h2>D — Solar panels & controllers</h2>
+          <h3>Wiring</h3>
+          <ul>
+            <li>PV disconnect at array. Respect controller max Voc.</li>
+            <li>Fuse each positive lead per parallel string.</li>
+          </ul>
+          <h3>Testing</h3>
+          <ul>
+            <li><strong>Voc</strong>: open-circuit voltage in sun, should match spec.</li>
+            <li><strong>Isc</strong>: short-circuit current with proper meter or clamp.</li>
+            <li>Under MPPT load: verify charge volts/amps; check shading and mismatch if low.</li>
+          </ul>
+        </section>
+
+        <!-- E -->
+        <section class="section col-12" id="E" data-title="E — Speakers & impedance">
+          <h2>E — Speakers and impedance</h2>
+          <ul>
+            <li>DC resistance reads ~0.8× rated impedance (4Ω → ~3.2Ω).</li>
+            <li>Do not drop amp below its minimum impedance rating.</li>
+          </ul>
+          <h3>Testing</h3>
+          <ul>
+            <li>Disconnect from crossover. Measure DC R. ∞ = open. ≈0 = short.</li>
+          </ul>
+        </section>
+
+        <!-- F -->
+        <section class="section col-12" id="F" data-title="F — LEDs, resistors, math">
+          <h2>F — LEDs & resistors (practical math)</h2>
+          <p>Single LED resistor: <code>R = (Vsource − Vf) / I</code></p>
+          <p>Example: 12V, Vf 3.2V, I 20 mA → R = (12 − 3.2)/0.02 = <strong>440Ω</strong> → use <strong>470Ω</strong>.</p>
+          <p>Resistor power: <code>P = I² × R</code> or <code>P = Vdrop × I</code>; choose ≥1.5× rating.</p>
+        </section>
+
+        <!-- G -->
+        <section class="section col-12" id="G" data-title="G — Capacitors rules & tests">
+          <h2>G — Capacitors</h2>
+          <ul>
+            <li>Never lower voltage rating on replacement. µF should match (tolerance as allowed).</li>
+            <li>Electrolytic polarity critical. Reverse = failure.</li>
+          </ul>
+          <h3>Testing</h3>
+          <ul>
+            <li>ESR meter for low ESR per spec.</li>
+            <li>Ohms test: charge then rising resistance. Short or open is bad.</li>
+            <li>Always discharge via resistor before handling.</li>
+          </ul>
+        </section>
+
+        <!-- H -->
+        <section class="section col-12" id="H" data-title="H — Wire, fuses, grounding, connectors">
+          <h2>H — Wire gauge, fuses, grounding & connectors</h2>
+          <div class="grid">
+            <div class="col-6">
+              <h3>Wire selection (12–48V DC)</h3>
+              <table style="width:100%; border-collapse:collapse">
+                <thead><tr><th style="text-align:left">AWG</th><th style="text-align:left">Max continuous</th><th style="text-align:left">Typical use</th></tr></thead>
+                <tbody>
+                  <tr><td>18</td><td>5–7 A</td><td>signal, LED</td></tr>
+                  <tr><td>16</td><td>8–10 A</td><td>small lights</td></tr>
+                  <tr><td>14</td><td>12–15 A</td><td>small 12V loads</td></tr>
+                  <tr><td>12</td><td>20–25 A</td><td>accessory circuits</td></tr>
+                  <tr><td>10</td><td>30–40 A</td><td>fridge, inverter control</td></tr>
+                  <tr><td>8</td><td>50–60 A</td><td>bigger loads, mid inverters</td></tr>
+                  <tr><td>6</td><td>80–100 A</td><td>battery interconnect</td></tr>
+                  <tr><td>4</td><td>125–150 A</td><td>heavy battery feed</td></tr>
+                  <tr><td>2</td><td>~200 A</td><td>big inverters</td></tr>
+                  <tr><td>1/0</td><td>250–300 A</td><td>main battery bus</td></tr>
+                  <tr><td>4/0</td><td>400–500 A</td><td>starter / heavy duty</td></tr>
+                </tbody>
+              </table>
+              <p class="warn"><strong>Fuse sizing:</strong> match fuse to wire ampacity. Consider motor inrush and slow-blow types when needed.</p>
+            </div>
+            <div class="col-6">
+              <h3>Grounding</h3>
+              <ul>
+                <li>Ground same gauge as positive for major circuits.</li>
+                <li>Bare metal, star washers, anti-corrosion grease.</li>
+                <li>Prefer star topology for negative returns.</li>
+              </ul>
+              <h3>Connectors & crimps</h3>
+              <ul>
+                <li>Ring terminals for battery lugs; quality crimper; pull test.</li>
+                <li>Heat-shrink, adhesive lined. Loom and clamp routes. Labels.</li>
+                <li>Anderson SB for high current quick disconnects.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- I -->
+        <section class="section col-12" id="I" data-title="I — Diodes, relays, rectifiers">
+          <h2>I — Diodes, relays & rectifiers</h2>
+          <h3>Diodes</h3>
+          <ul>
+            <li>Stripe = cathode (−). Current flows anode → cathode.</li>
+            <li>Schottky: low Vf (≈0.2–0.4 V) for blocking and bypass.</li>
+            <li>Flyback across coils: cathode to +, anode to switch side.</li>
+          </ul>
+          <h3>Relays</h3>
+          <ul>
+            <li>Coil resistance: 12V types often 70–200 Ω.</li>
+            <li>Contacts: continuity only when coil energized.</li>
+            <li>Use diode or snubber on DC coils.</li>
+          </ul>
+        </section>
+
+        <!-- J -->
+        <section class="section col-12" id="J" data-title="J — Transistors & MOSFETs">
+          <h2>J — Transistors & MOSFETs (meter-only safe tests)</h2>
+          <h3>MOSFET basics</h3>
+          <p>N-channel low-side: Source→ground, Drain→load, Gate positive relative to Source to turn on. P-channel for high-side.</p>
+          <h3>Safe MOSFET test</h3>
+          <ol>
+            <li>Meter to <strong>diode</strong>.</li>
+            <li>Black→Drain, Red→Source → should be OL.</li>
+            <li>Briefly touch Red→Gate to charge. Return Red→Source, Black→Drain → conduction if good.</li>
+            <li>Short Gate→Source to discharge. Verify OL again.</li>
+            <li>Short both ways at step 2 = bad. Never switches = bad.</li>
+            <li>Body diode conducts in reverse; confirm orientation.</li>
+          </ol>
+          <p class="pill">On-board tests can lie. Lift a leg for certainty.</p>
+          <h3>BJT quick test</h3>
+          <p>Use diode mode. Base–emitter and base–collector forward ≈0.6 V. Shorts both ways = bad. No forward = open.</p>
+        </section>
+
+        <!-- K -->
+        <section class="section col-12" id="K" data-title="K — On-board vs off-board testing">
+          <h2>K — On-board vs off-board testing</h2>
+          <p><strong>Rule:</strong> Off-board testing is reliable. On-board is suspect.</p>
+          <h3>Why on-board lies</h3>
+          <p>Parallel paths, feedback nets, pulls, and other silicon create illusions.</p>
+          <h3>What to do</h3>
+          <ul>
+            <li>Resistor wrong? Lift one end.</li>
+            <li>Diode short? Test out of circuit.</li>
+            <li>MOSFET short? Remove or lift a leg.</li>
+            <li>Cap weird? Remove and ESR test.</li>
+          </ul>
+        </section>
+
+        <!-- L -->
+        <section class="section col-12" id="L" data-title="L — Multimeter quick procedures">
+          <h2>L — Multimeter quick playbook</h2>
+          <ul>
+            <li>Right range and jacks. Voltage first on unknowns.</li>
+            <li>Continuity when power off.</li>
+            <li>Diode mode for semiconductors. ESR meter for caps is worth it.</li>
+          </ul>
+          <h3>Useful procedures</h3>
+          <ul>
+            <li>Voltage-drop on heavy lines under load. &gt;0.5 V on 12 V is suspect.</li>
+            <li>Find parasitic drain by pulling fuses while measuring current.</li>
+          </ul>
+        </section>
+
+        <!-- M -->
+        <section class="section col-12" id="M" data-title="M — Component diagnostics & flows">
+          <h2>M — Component-specific diagnostics & flows</h2>
+          <details open>
+            <summary>Battery sag / no start</summary>
+            <p><em>Test:</em> Open-circuit vs under-load. <em>Likely:</em> bad cell, sulfation, high internal R. <em>Fix:</em> load test, replace, clean, check charging.</p>
+          </details>
+          <details>
+            <summary>Solar not charging</summary>
+            <p><em>Test:</em> Voc + Isc at panel; controller I/O in sun. <em>Likely:</em> shade, bad combiner, polarity, faulty MPPT. <em>Fix:</em> clean, rewire, replace controller as needed.</p>
+          </details>
+          <details>
+            <summary>MOSFET switching failures</summary>
+            <p><em>Test:</em> gate threshold, diode-charge test, bench test. <em>Likely:</em> blown gate, ESD, over-Vgs. <em>Fix:</em> replace, add gate R and TVS/snubber.</p>
+          </details>
+          <details>
+            <summary>Speaker distortion / hum</summary>
+            <p><em>Test:</em> DC R, swap channels, dummy load. <em>Likely:</em> blown amp channel, shorted VC, ground. <em>Fix:</em> repair/replace.</p>
+          </details>
+          <details>
+            <summary>LEDs flicker or die</summary>
+            <p><em>Test:</em> supply sag, branch resistor value, driver. <em>Likely:</em> unstable driver, bad joints, surges. <em>Fix:</em> replace driver, add transient suppression, reflow joints.</p>
+          </details>
+          <details>
+            <summary>Capacitor failure</summary>
+            <p><em>Test:</em> ESR + capacitance; inspect bulge/leak. <em>Fix:</em> same µF and ≥V rating; fix root cause.</p>
+          </details>
+        </section>
+
+        <!-- N -->
+        <section class="section col-12" id="N" data-title="N — Common failures short list">
+          <h2>N — Common failure symptoms → causes → fixes</h2>
+          <ol>
+            <li>No power at loads → blown fuse / switch / disconnect → replace, check upstream, continuity.</li>
+            <li>Fuses blow repeatedly → short, wrong fuse/wiring → isolate, bench-test, fix short.</li>
+            <li>Voltage drop persists → undersized wire, loose joints → recrimp, upsize.</li>
+            <li>Intermittent → vibration/loose → tighten, lock washers, dielectric grease.</li>
+            <li>PCB cooking → reversed polarity, overvoltage → correct wiring, add reverse protection.</li>
+          </ol>
+        </section>
+
+        <!-- O -->
+        <section class="section col-12" id="O" data-title="O — Assembly best practices">
+          <h2>O — Assembly best practices</h2>
+          <ul>
+            <li>Crimps &gt; solder for lugs in vehicles. Pull-test every crimp.</li>
+            <li>Adhesive heat-shrink. Loom, P-clamps, avoid edges. Labels on all ends.</li>
+            <li>Secure heavy cables every ≤30 cm. Ventilated battery boxes. Insulated covers.</li>
+          </ul>
+        </section>
+
+        <!-- P -->
+        <section class="section col-12" id="P" data-title="P — Safety Do Not list">
+          <h2>P — Safety “Do Not” list</h2>
+          <ul>
+            <li><span class="warn">Do not</span> run battery positive without a source-side fuse.</li>
+            <li><span class="warn">Do not</span> mix battery chemistries or ages in parallel.</li>
+            <li><span class="warn">Do not</span> replace caps with lower voltage rating.</li>
+            <li><span class="warn">Do not</span> measure ohms/diode on live circuits.</li>
+            <li><span class="warn">Do not</span> gate a MOSFET with a battery. Use meter’s diode mode only.</li>
+            <li><span class="warn">Do not</span> ignore hot connectors.</li>
+            <li><span class="warn">Do not</span> trust color coding. Verify.</li>
+          </ul>
+        </section>
+
+        <!-- Q -->
+        <section class="section col-12" id="Q" data-title="Q — Quick formulas">
+          <h2>Q — Quick formulas (cheat sheet)</h2>
+          <pre><code>Ohm’s law:  V = I × R
+Power:      P = V × I = I² × R = V² / R
+Wire drop:  Vdrop = I × R_wire  (target &lt;3%)
+Series caps:   1/Ct = 1/C1 + 1/C2 + ...
+Parallel caps: Ct = C1 + C2 + ...
+Series speakers: R = R1 + R2
+Parallel speakers: 1/Rt = 1/R1 + 1/R2 + ...</code></pre>
+        </section>
+
+        <!-- R -->
+        <section class="section col-12" id="R" data-title="R — Wall poster / shop chart">
+          <h2>R — Wall poster / shop chart layout</h2>
+          <div class="poster">
+            <p><strong>Top:</strong> KEEGAN’S ELECTRICAL CODE OF CONDUCT BIBLE</p>
+            <p><strong>Left:</strong> Wire gauge table, Fuse table, Quick truths.</p>
+            <p><strong>Middle:</strong> Batteries and Solar series/parallel quick charts, Speaker impedance chart.</p>
+            <p><strong>Right:</strong> MOSFET meter steps, Cap ESR notes, Diode forward-drop values.</p>
+            <p><strong>Bottom strip:</strong> Do Not List in red.</p>
+          </div>
+          <p class="muted">Print-friendly. Use browser Print → Save as PDF.</p>
+        </section>
+
+        <!-- S -->
+        <section class="section col-12" id="S" data-title="S — Final power-up checklist">
+          <h2>S — Final power-up checklist</h2>
+          <ol>
+            <li>Main fuses installed and correct.</li>
+            <li>Battery negative secure. Bus bars intact.</li>
+            <li>Wiring routed and clamped. No exposed strands.</li>
+            <li>No loose tools. No metal bridging PV or battery.</li>
+            <li>Heat-shrink/insulation on all terminals.</li>
+            <li>Verify battery OCV and inverter/charger settings.</li>
+            <li>Stage-up: light-bulb load before sensitive gear.</li>
+          </ol>
+        </section>
+
+        <!-- Image drop zones -->
+        <section class="section col-12" id="images" data-title="Images & diagrams">
+          <h2>Images & diagrams</h2>
+          <div class="grid">
+            <div class="col-6">
+              <div class="img-wrap">Drop or link: Battery wiring & fusing diagram</div>
+            </div>
+            <div class="col-6">
+              <div class="img-wrap">Drop or link: Solar series vs parallel diagram</div>
+            </div>
+            <div class="col-6">
+              <div class="img-wrap">Drop or link: Speaker impedance cheat</div>
+            </div>
+            <div class="col-6">
+              <div class="img-wrap">Drop or link: MOSFET meter test steps</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Build side nav from sections
+    const nav = document.getElementById('nav');
+    const sections = [...document.querySelectorAll('main .section')].filter(s=>s.id&&s.id!=='quick-nav');
+    sections.forEach(sec=>{
+      const id = sec.id; const label = sec.dataset.title || id;
+      const a = document.createElement('a'); a.href = `#${id}`; a.className='nav-item';
+      const key = label.split('—')[0].trim();
+      const span=document.createElement('span'); span.className='key'; span.textContent=key;
+      a.appendChild(span); a.appendChild(document.createTextNode(label)); nav.appendChild(a);
+    });
+
+    // Search filter: hides sections that don't match
+    const q = document.getElementById('q');
+    q.addEventListener('input', ()=>{
+      const term = q.value.trim().toLowerCase();
+      sections.forEach(sec=>{
+        const text = sec.innerText.toLowerCase();
+        sec.style.display = term && !text.includes(term) ? 'none' : '';
+      });
+    });
+
+    // Deep-link offset fix for sticky aside (smooth scroll)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id=a.getAttribute('href').slice(1); const t=document.getElementById(id); if(!t) return;
+        e.preventDefault();
+        t.scrollIntoView({behavior:'smooth', block:'start'});
+        history.pushState(null, '', '#'+id);
+      });
+    });
+  </script>
+</body>
+</html>
